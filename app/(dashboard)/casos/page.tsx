@@ -7,7 +7,10 @@ import { nombreDeUsuario, sectorDelUsuarioCerrado, casoCompeteAUsuario } from '.
 
 // Psicólogos desvinculados: se excluyen del listado de "psicólogos repetidos" aunque
 // tengan casos históricos (no se borra nada de los casos, solo se oculta de este conteo)
-const PSICOS_DESVINCULADOS = ['Agustina Echenique']
+const PSICOS_DESVINCULADOS = ['Agustina Echenique', 'Clara Aguirre De Ferrari', 'Evangelina Yoaquino', 'Manuela Bozoglian']
+// Normaliza nombres para comparar sin importar mayúsculas, acentos ni espacios de más
+const normNombre = (s: string) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+const PSICOS_DESVINCULADOS_NORM = PSICOS_DESVINCULADOS.map(normNombre)
 
 const ord = (e: string) => ({'Nuevo':0,'En curso':1,'Cerrado':3} as Record<string,number>)[e] ?? 2
 
@@ -81,7 +84,7 @@ function PageInner() {
   for (const c of casos) {
     if (c.tipo_caso === 'Solicitar reseñas a los pacientes') continue
     const psi = (c.psi_nombre && c.psi_nombre.trim()) ? c.psi_nombre.trim() : null
-    if (psi && !PSICOS_DESVINCULADOS.includes(psi)) conteoPsi[psi] = (conteoPsi[psi] || 0) + 1
+    if (psi && !PSICOS_DESVINCULADOS_NORM.includes(normNombre(psi))) conteoPsi[psi] = (conteoPsi[psi] || 0) + 1
   }
   const psicosRepetidos = Object.entries(conteoPsi).filter(([_, n]) => n >= 3).sort((a, b) => b[1] - a[1])
   const porSector = filtro === 'Todos' ? base : base.filter(c => c.area === filtro || (filtro !== 'Admin+Talent' && (c.area || '').includes(filtro)))
