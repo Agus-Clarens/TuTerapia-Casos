@@ -11,7 +11,7 @@ const TIPOS_CRUZADOS_CX_BUSINESS = ['Problemas con el cupon', 'Contacto con la e
 
 const TIPOS_CASO: any = {
   'Admin': { area: 'Admin', desc: false, tipos: ['Link de pago','Devolucion dentro del plazo','Devolucion fuera del plazo sin falla','Envio de factura','Problema con factura','Cupon no aplicado','Pago duplicado','Transferencia sesiones','Contracargo MP','Cambiar modalidad','Cambiar modalidad de sesiones (psicologo ya confirmo)','Ajuste de modalidad de pago','Otro'] },
-  'Talent': { area: 'Talent', desc: false, tipos: ['Disponibilidad agenda','No confirma sesion','Cancelacion psicologo','Calendario incorrecto','Sesiones pendientes aprobacion','Psicologo fantasmeado','Pocas horas','Sin horas','Mejora perfil','Psicologo lleva pacientes por fuera de plataforma','Otro'] },
+  'Talent': { area: 'Talent', desc: false, tipos: ['Disponibilidad agenda','No confirma sesion','Cancelacion psicologo','Calendario incorrecto','Sesiones pendientes aprobacion','Psicologo fantasmeado','Pocas horas','Sin horas','Mejora perfil','Psicologo lleva pacientes por fuera de plataforma','Posible robo de pacientes','Otro'] },
   'Admin+Talent (con descuento)': { area: 'Admin+Talent', desc: true, tipos: ['Sesion sin consentimiento','Sesion marcada realizada no ocurrio','Descontar sesion'] },
   'Admin+Talent': { area: 'Admin+Talent', desc: false, tipos: ['Devolucion fuera plazo con falla','Desvinculacion con pacientes activos','Cobra fuera plataforma','Horario incorrecto con dano','Otro'] },
   'CX': { area: 'CX', desc: false, tipos: ['Cargo mal los datos en la factura','Contactar retencion','Derivacion psicologo','Mala experiencia devolucion autonoma','Cancelacion por paciente','Solicitar reseñas a los pacientes','Otro'] },
