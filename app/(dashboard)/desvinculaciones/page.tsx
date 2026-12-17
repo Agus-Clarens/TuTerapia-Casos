@@ -14,7 +14,6 @@ const BADGE: Record<string, { bg: string, color: string }> = {
 }
 const hoy = () => new Date().toISOString().split('T')[0]
 const fmtFecha = (f: string) => f ? f.split('-').reverse().join('/') : '—'
-const fmtMonto = (n: any) => n == null || n === '' ? '—' : Number(n).toLocaleString('es-AR')
 
 const inp = { width: '100%', padding: '9px 11px', borderRadius: 8, border: '1.5px solid #E5E7EB', fontSize: 13, boxSizing: 'border-box' as const, fontFamily: 'inherit' }
 const lbl = { fontSize: 12, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 4 } as const
