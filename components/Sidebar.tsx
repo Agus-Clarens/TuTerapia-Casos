@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
-import { nombreDeUsuario, sectorDelUsuarioCerrado } from '../lib/sectores-usuario'
+import { nombreDeUsuario, sectorDelUsuarioCerrado, sectoresDeUsuario } from '../lib/sectores-usuario'
 
 // Mapea el area de un caso a las rutas del menu donde debe contar
 function rutasDeArea(area: string): string[] {
@@ -36,6 +36,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: '/admin/ajustes-modalidad', label: 'Ajustes en la liquidación' },
       { href: '/descuentos',              label: 'Descuentos' },
       { href: '/desvinculaciones',        label: 'Desvinculaciones' },
+      { href: '/confirmar-pagos',         label: 'Confirmar pagos de sesiones' },
       { href: '/metricas',                label: 'Métricas' },
     ],
   },
@@ -137,6 +138,21 @@ export default function Sidebar() {
     }
   }
 
+  // Pagos de sesiones pendientes de confirmar (solo se muestran a Admin y directores)
+  const [pagosPendientes, setPagosPendientes] = useState(0)
+  async function cargarPagosPendientes() {
+    const { data: { session } } = await supabase.auth.getSession()
+    const sectores = sectoresDeUsuario(session?.user?.email || '')
+    if (sectores && !sectores.includes('Admin')) { setPagosPendientes(0); return }
+    const { count } = await supabase.from('pagos_sesiones').select('id', { count: 'exact', head: true }).eq('estado', 'Pendiente')
+    setPagosPendientes(count || 0)
+  }
+  useEffect(() => {
+    cargarPagosPendientes()
+    const interval = setInterval(cargarPagosPendientes, 60000)
+    return () => clearInterval(interval)
+  }, [pathname])
+
   useEffect(() => {
     cargarConteos()
     const interval = setInterval(cargarConteos, 60000)
@@ -188,6 +204,7 @@ export default function Sidebar() {
               {isOpen && (
                 <div style={{ marginTop: 2, marginBottom: 2, paddingLeft: 4 }}>
                   {items.map(({ href, label, primary }) => {
+                    const badge = href === '/confirmar-pagos' ? pagosPendientes : (conteoPorRuta[href] || 0)
                     const active = pathname === href || pathname.startsWith(href + '/')
                     if (primary) {
                       return (
@@ -211,13 +228,13 @@ export default function Sidebar() {
                         background: active ? 'rgba(255,255,255,0.12)' : 'transparent',
                       }}>
                         <span>{label}</span>
-                        {conteoPorRuta[href] > 0 && (
+                        {badge > 0 && (
                           <span style={{
                             background: '#EF4444', color: '#fff', fontSize: 11, fontWeight: 700,
                             minWidth: 18, height: 18, borderRadius: 9, display: 'flex',
                             alignItems: 'center', justifyContent: 'center', padding: '0 5px',
                             boxShadow: '0 0 0 2px rgba(239,68,68,0.3)',
-                          }}>{conteoPorRuta[href]}</span>
+                          }}>{badge}</span>
                         )}
                       </Link>
                     )
